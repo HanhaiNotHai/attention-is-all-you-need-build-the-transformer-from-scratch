@@ -12,15 +12,16 @@ def build_token_to_id_vocab(
 ):
     '''build a token-to-id dict with specials first, then corpus tokens in first-seen order.'''
 
-    vocab = {x: i for i, x in enumerate(specials)}
+    token_to_id = {t: i for i, t in enumerate(specials)}
+
     i = len(specials)
-    for sentence in sentences:
-        words = sentence.split()
-        for word in words:
-            if word not in vocab:
-                vocab[word] = i
+    for s in sentences:
+        for t in s.split(' '):
+            if t not in token_to_id:
+                token_to_id[t] = i
                 i += 1
-    return vocab
+
+    return token_to_id
 
 # Step 2 - build_id_to_token_vocab
 def build_id_to_token_vocab(token_to_id: dict[str, int]):
@@ -976,6 +977,9 @@ def apply_adam_bias_correction(m_t: Tensor, v_t: Tensor, beta1: float, beta2: fl
     """Return bias-corrected (m_hat, v_hat) for Adam at the given step."""
 
     return m_t / (1 - beta1**step), v_t / (1 - beta2**step)
+
+# Step 68 - compute_adam_parameter_update (not yet solved)
+# TODO: implement
 
 # Step 69 - apply_adam_step_to_all_parameters
 import torch
