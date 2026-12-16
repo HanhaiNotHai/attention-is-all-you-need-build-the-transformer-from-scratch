@@ -27,7 +27,7 @@ def build_token_to_id_vocab(
 def build_id_to_token_vocab(token_to_id: dict[str, int]):
     '''build the inverse id-to-token dictionary from token_to_id'''
 
-    return {i: token for token, i in token_to_id.items()}
+    return {i: t for t, i in token_to_id.items()}
 
 # Step 3 - encode_sentence_to_ids
 def encode_sentence_to_ids(sentence: str, token_to_id: dict[str, int], unk_token: str = '<unk>'):
