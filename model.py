@@ -30,9 +30,11 @@ def build_id_to_token_vocab(token_to_id: dict[str, int]):
     return {i: t for t, i in token_to_id.items()}
 
 # Step 3 - encode_sentence_to_ids
-def encode_sentence_to_ids(sentence, token_to_id, unk_token='<unk>'):
-    import sys
-    print(sys.version)
+def encode_sentence_to_ids(sentence: str, token_to_id: dict[str, int], unk_token: str = '<unk>'):
+    '''convert whitespace tokens of `sentence` to ids via `token_to_id`, using `unk_token`'s id for OOV'''
+
+    unk_id = token_to_id[unk_token]
+    return [token_to_id.get(t, unk_id) for t in sentence.split()]
 
 # Step 4 - decode_ids_to_tokens
 def decode_ids_to_tokens(ids: list[int], id_to_token: dict[int, str]):
