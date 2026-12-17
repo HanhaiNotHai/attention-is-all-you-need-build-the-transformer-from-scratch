@@ -183,14 +183,15 @@ def scale_attention_scores(scores: Tensor, d_k: int):
     return scores / math.sqrt(d_k)
 
 # Step 19 - mask_attention_scores_with_neg_inf
+from math import inf
+
 import torch
-from torch import Tensor
 
 
 def mask_attention_scores_with_neg_inf(scores: Tensor, mask: Tensor):
     """Set entries of scores where mask is False to -inf."""
 
-    return torch.where(mask, scores, -torch.inf)
+    return scores + torch.zeros_like(mask, dtype=scores.dtype).masked_fill(~mask, -inf)
 
 # Step 20 - softmax_attention_weights
 import torch
