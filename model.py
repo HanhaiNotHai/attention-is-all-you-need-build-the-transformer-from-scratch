@@ -327,34 +327,20 @@ def assemble_multi_head_attention_forward(
     return merge_heads_and_project_output(context, w_o)
 
 # Step 32 - apply_ffn_first_linear_and_relu
-import torch
-from torch import Tensor
-
-
-def relu(x: Tensor):
-    return x.maximum(torch.tensor(0))
-
-
 def apply_ffn_first_linear_and_relu(x: Tensor, w1: Tensor, b1: Tensor | None = None):
     '''project x by w1, add b1, then apply a ReLU activation.'''
 
-    y = torch.einsum('...m,mf->...f', x, w1)
+    h = x @ w1
     if b1 is not None:
-        y += b1
-    return relu(y)
+        h += b1
+    return torch.relu(h)
 
 # Step 33 - apply_ffn_second_linear
 import torch
-from torch import Tensor
 
-
-def apply_ffn_second_linear(hidden: Tensor, w2: Tensor, b2: Tensor | None = None):
-    '''project hidden (..., d_ff) back to (..., d_model) via w2 and b2.'''
-
-    y = torch.einsum('...f,fm->...m', hidden, w2)
-    if b2 is not None:
-        y += b2
-    return y
+def apply_ffn_second_linear(hidden, w2, b2):
+    # TODO: project hidden (..., d_ff) back to (..., d_model) via w2 and b2.
+    pass
 
 # Step 34 - position_wise_feed_forward_network
 from torch import Tensor
