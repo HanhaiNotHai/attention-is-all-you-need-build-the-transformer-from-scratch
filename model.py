@@ -268,35 +268,19 @@ def apply_linear_projection(x: Tensor, weight: Tensor, bias: Tensor | None = Non
     return y
 
 # Step 27 - project_to_query_key_value
-from torch import Tensor
-
-
 def project_to_query_key_value(
     x: Tensor, w_q: Tensor, b_q: Tensor, w_k: Tensor, b_k: Tensor, w_v: Tensor, b_v: Tensor
 ):
     '''project x into separate query, key, and value tensors via three linear layers'''
 
-    return tuple(
-        map(
-            lambda wb: apply_linear_projection(x, wb[0], wb[1]),
-            ((w_q, b_q), (w_k, b_k), (w_v, b_v)),
-        )
-    )
+    return tuple(apply_linear_projection(x, w, b) for w, b in ((w_q, b_q), (w_k, b_k), (w_v, b_v)))
 
 # Step 28 - split_qkv_into_heads
 import torch
-from torch import Tensor
 
-
-def split_qkv_into_heads(q: Tensor, k: Tensor, v: Tensor, num_heads: int):
-    '''split each of q, k, v into (B, num_heads, L, d_k) and return as a tuple'''
-
-    return tuple(
-        map(
-            lambda x: transpose_heads_before_sequence(split_last_dim_into_heads(x, num_heads)),
-            (q, k, v),
-        )
-    )
+def split_qkv_into_heads(q, k, v, num_heads):
+    # TODO: split each of q, k, v into (B, num_heads, L, d_k) and return as a tuple
+    pass
 
 # Step 29 - multi_head_scaled_dot_product_attention
 import torch
