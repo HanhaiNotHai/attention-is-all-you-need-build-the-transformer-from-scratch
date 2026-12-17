@@ -147,10 +147,11 @@ def build_padding_mask(token_ids: Tensor, pad_id: int):
 # Step 15 - build_causal_mask
 import torch
 
-def build_causal_mask(seq_len):
+
+def build_causal_mask(seq_len: int):
     """Return a (1, 1, seq_len, seq_len) bool mask, True on and below diagonal."""
-    # TODO: build a lower-triangular boolean causal mask of shape (1, 1, seq_len, seq_len)
-    pass
+
+    return torch.tril(torch.ones((1, 1, seq_len, seq_len), dtype=torch.bool))
 
 # Step 16 - combine_padding_and_causal_masks
 import torch
