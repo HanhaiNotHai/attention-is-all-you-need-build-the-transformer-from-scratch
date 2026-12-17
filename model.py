@@ -241,7 +241,6 @@ def split_last_dim_into_heads(tensor: Tensor, num_heads: int):
 
 # Step 24 - transpose_heads_before_sequence
 import torch
-from torch import Tensor
 
 
 def transpose_heads_before_sequence(split_tensor: Tensor):
