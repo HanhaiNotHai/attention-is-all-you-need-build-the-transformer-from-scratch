@@ -259,9 +259,13 @@ def merge_heads_back_to_model_dim(multi_head_tensor: Tensor):
     return x.reshape(*x.shape[:-2], -1)
 
 # Step 26 - apply_linear_projection
-def apply_linear_projection(x, weight, bias):
-    # TODO: return x @ weight^T + bias (bias may be None) with shape (..., out_features)
-    pass
+def apply_linear_projection(x: Tensor, weight: Tensor, bias: Tensor | None = None):
+    '''return x @ weight^T + bias (bias may be None) with shape (..., out_features)'''
+
+    y = x @ weight.transpose(-1, -2)
+    if bias is not None:
+        y += bias
+    return y
 
 # Step 27 - project_to_query_key_value
 from torch import Tensor
