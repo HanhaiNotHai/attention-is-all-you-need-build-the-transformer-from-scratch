@@ -278,21 +278,21 @@ def project_to_query_key_value(
 # Step 28 - split_qkv_into_heads
 import torch
 
-def split_qkv_into_heads(q, k, v, num_heads):
-    # TODO: split each of q, k, v into (B, num_heads, L, d_k) and return as a tuple
-    pass
+
+def split_qkv_into_heads(q: Tensor, k: Tensor, v: Tensor, num_heads: int):
+    '''split each of q, k, v into (B, num_heads, L, d_k) and return as a tuple'''
+
+    return tuple(
+        transpose_heads_before_sequence((split_last_dim_into_heads(t, num_heads)))
+        for t in (q, k, v)
+    )
 
 # Step 29 - multi_head_scaled_dot_product_attention
 import torch
-from torch import Tensor
 
-
-def multi_head_scaled_dot_product_attention(
-    q_h: Tensor, k_h: Tensor, v_h: Tensor, mask: Tensor | None = None
-):
-    '''run scaled dot-product attention over per-head Q, K, V and return (context, weights)'''
-
-    return scaled_dot_product_attention(q_h, k_h, v_h, mask)
+def multi_head_scaled_dot_product_attention(q_h, k_h, v_h, mask=None):
+    # TODO: run scaled dot-product attention over per-head Q, K, V and return (context, weights)
+    pass
 
 # Step 30 - merge_heads_and_project_output
 import torch
