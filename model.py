@@ -207,13 +207,12 @@ def softmax_attention_weights(masked_scores: Tensor):
 
 # Step 21 - apply_attention_weights_to_values
 import torch
-from torch import Tensor
 
 
 def apply_attention_weights_to_values(attention_weights: Tensor, value: Tensor):
     """Multiply attention weights by the value matrix to produce context vectors."""
 
-    return torch.einsum('...li,...id->...ld', attention_weights, value)
+    return attention_weights @ value
 
 # Step 22 - scaled_dot_product_attention
 import torch
