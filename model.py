@@ -137,19 +137,20 @@ def add_positional_encoding_to_embeddings(embedded_batch: Tensor, positional_enc
 # Step 14 - build_padding_mask
 import torch
 
-def build_padding_mask(token_ids, pad_id):
+
+def build_padding_mask(token_ids: Tensor, pad_id: int):
     """Return a (B, 1, 1, L) bool mask: True where token_ids != pad_id."""
-    # TODO: build a boolean mask marking non-pad positions, shaped for broadcasting against attention scores
-    pass
+
+    B, L = token_ids.shape
+    return (token_ids != pad_id).view(B, 1, 1, L)
 
 # Step 15 - build_causal_mask
 import torch
 
-
-def build_causal_mask(seq_len: int):
+def build_causal_mask(seq_len):
     """Return a (1, 1, seq_len, seq_len) bool mask, True on and below diagonal."""
-
-    return torch.ones(1, 1, seq_len, seq_len, dtype=torch.bool).tril()
+    # TODO: build a lower-triangular boolean causal mask of shape (1, 1, seq_len, seq_len)
+    pass
 
 # Step 16 - combine_padding_and_causal_masks
 import torch
