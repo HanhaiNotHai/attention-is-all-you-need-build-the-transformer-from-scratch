@@ -127,23 +127,20 @@ def build_sinusoidal_positional_encoding(max_len: int, d_model: int):
 
 # Step 13 - add_positional_encoding_to_embeddings
 import torch
-from torch import Tensor
 
 
 def add_positional_encoding_to_embeddings(embedded_batch: Tensor, positional_encoding: Tensor):
     '''add the first L rows of positional_encoding to embedded_batch and return the sum.'''
 
-    return embedded_batch + positional_encoding[None, : embedded_batch.shape[1]]
+    return embedded_batch + positional_encoding[..., : embedded_batch.shape[-2], :]
 
 # Step 14 - build_padding_mask
 import torch
-from torch import Tensor
 
-
-def build_padding_mask(token_ids: Tensor, pad_id: int):
+def build_padding_mask(token_ids, pad_id):
     """Return a (B, 1, 1, L) bool mask: True where token_ids != pad_id."""
-
-    return (token_ids != pad_id)[:, None, None, :]
+    # TODO: build a boolean mask marking non-pad positions, shaped for broadcasting against attention scores
+    pass
 
 # Step 15 - build_causal_mask
 import torch
