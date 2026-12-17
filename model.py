@@ -216,7 +216,6 @@ def apply_attention_weights_to_values(attention_weights: Tensor, value: Tensor):
 
 # Step 22 - scaled_dot_product_attention
 import torch
-from torch import Tensor
 
 
 def scaled_dot_product_attention(
@@ -224,13 +223,9 @@ def scaled_dot_product_attention(
 ):
     """Run scaled dot-product attention; return (context, attention_weights)."""
 
-    raw_attention_scores = compute_raw_attention_scores(query, key)
-    attention_scores = scale_attention_scores(raw_attention_scores, query.shape[-1])
-    masked_scores = (
-        attention_scores
-        if mask is None
-        else mask_attention_scores_with_neg_inf(attention_scores, mask)
-    )
+    scores = compute_raw_attention_scores(query, key)
+    scores = scale_attention_scores(scores, key.shape[-1])
+    masked_scores = scores if mask is None else mask_attention_scores_with_neg_inf(scores, mask)
     attention_weights = softmax_attention_weights(masked_scores)
     context = apply_attention_weights_to_values(attention_weights, value)
     return context, attention_weights
