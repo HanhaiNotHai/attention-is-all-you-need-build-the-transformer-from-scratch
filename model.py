@@ -308,9 +308,23 @@ def merge_heads_and_project_output(context: Tensor, w_o: Tensor, b_o: Tensor | N
     return apply_linear_projection(merge_heads_back_to_model_dim(context), w_o, b_o)
 
 # Step 31 - assemble_multi_head_attention_forward
-def assemble_multi_head_attention_forward(query, key, value, w_q, w_k, w_v, w_o, num_heads, mask=None):
-    # TODO: project Q/K/V, split into heads, run scaled dot-product attention, merge heads, output projection.
-    pass
+def assemble_multi_head_attention_forward(
+    query: Tensor,
+    key: Tensor,
+    value: Tensor,
+    w_q: Tensor,
+    w_k: Tensor,
+    w_v: Tensor,
+    w_o: Tensor,
+    num_heads: Tensor,
+    mask: Tensor | None = None,
+):
+    '''project Q/K/V, split into heads, run scaled dot-product attention, merge heads, output projection.'''
+
+    q, k, v = (apply_linear_projection(x, w) for x, w in ((query, w_q), (key, w_k), (value, w_v)))
+    q_h, k_h, v_h = split_qkv_into_heads(q, k, v, num_heads)
+    context, weights = multi_head_scaled_dot_product_attention(q_h, k_h, v_h, mask)
+    return merge_heads_and_project_output(context, w_o)
 
 # Step 32 - apply_ffn_first_linear_and_relu
 import torch
