@@ -172,12 +172,15 @@ def compute_raw_attention_scores(query: Tensor, key: Tensor):
     return query @ key.transpose(-1, -2)
 
 # Step 18 - scale_attention_scores
-import torch
 import math
 
-def scale_attention_scores(scores, d_k):
-    # TODO: divide raw attention scores by sqrt(d_k) to stabilize softmax inputs
-    pass
+import torch
+
+
+def scale_attention_scores(scores: Tensor, d_k: int):
+    '''divide raw attention scores by sqrt(d_k) to stabilize softmax inputs'''
+
+    return scores / math.sqrt(d_k)
 
 # Step 19 - mask_attention_scores_with_neg_inf
 import torch
