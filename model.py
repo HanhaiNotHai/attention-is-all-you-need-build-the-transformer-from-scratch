@@ -300,10 +300,9 @@ def multi_head_scaled_dot_product_attention(
 
 # Step 30 - merge_heads_and_project_output
 import torch
-from torch import Tensor
 
 
-def merge_heads_and_project_output(context: Tensor, w_o: Tensor, b_o: Tensor | None = None):
+def merge_heads_and_project_output(context: Tensor, w_o: Tensor, b_o: Tensor):
     '''merge the head axis back into d_model and apply the output linear projection.'''
 
     return apply_linear_projection(merge_heads_back_to_model_dim(context), w_o, b_o)
