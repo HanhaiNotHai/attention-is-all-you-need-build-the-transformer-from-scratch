@@ -155,7 +155,6 @@ def build_causal_mask(seq_len: int):
 
 # Step 16 - combine_padding_and_causal_masks
 import torch
-from torch import Tensor
 
 
 def combine_padding_and_causal_masks(padding_mask: Tensor, causal_mask: Tensor):
@@ -165,13 +164,11 @@ def combine_padding_and_causal_masks(padding_mask: Tensor, causal_mask: Tensor):
 
 # Step 17 - compute_raw_attention_scores
 import torch
-from torch import Tensor
 
-
-def compute_raw_attention_scores(query: Tensor, key: Tensor):
+def compute_raw_attention_scores(query, key):
     """Compute raw attention scores Q @ K^T over the last two dimensions."""
-
-    return torch.einsum('...ld,...id->...li', query, key)
+    # TODO: matmul query with the transpose of key over the last two axes
+    pass
 
 # Step 18 - scale_attention_scores
 import math
