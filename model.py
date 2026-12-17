@@ -234,11 +234,10 @@ def scaled_dot_product_attention(
 import torch
 
 
-def build_padding_mask(token_ids: Tensor, pad_id: int):
-    """Return a (B, 1, 1, L) bool mask: True where token_ids != pad_id."""
+def split_last_dim_into_heads(tensor: Tensor, num_heads: int):
+    '''reshape (B, L, d_model) into (B, L, num_heads, d_model // num_heads)'''
 
-    B, L = token_ids.shape
-    return (token_ids != pad_id).reshape(B, 1, 1, L)
+    return tensor.reshape(*tensor.shape[:-1], num_heads, -1)
 
 # Step 24 - transpose_heads_before_sequence
 import torch
