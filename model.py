@@ -357,9 +357,11 @@ def position_wise_feed_forward_network(x: Tensor, w1: Tensor, b1: Tensor, w2: Te
 # Step 35 - compute_layer_norm_mean_and_variance
 import torch
 
-def compute_layer_norm_mean_and_variance(x):
-    # TODO: return (mean, variance) reduced over the last dim with shape (..., 1)
-    pass
+
+def compute_layer_norm_mean_and_variance(x: Tensor):
+    '''return (mean, variance) reduced over the last dim with shape (..., 1)'''
+
+    return torch.var_mean(x, dim=-1, keepdim=True, correction=0)[::-1]
 
 # Step 36 - normalize_and_scale_with_gamma_beta
 import torch
