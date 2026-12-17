@@ -375,7 +375,6 @@ def normalize_and_scale_with_gamma_beta(x: Tensor, gamma: Tensor, beta: Tensor, 
 
 # Step 37 - apply_residual_add_and_norm
 import torch
-from torch import Tensor
 
 
 def apply_residual_add_and_norm(
