@@ -250,7 +250,6 @@ def transpose_heads_before_sequence(split_tensor: Tensor):
 
 # Step 25 - merge_heads_back_to_model_dim
 import torch
-from torch import Tensor
 
 
 def merge_heads_back_to_model_dim(multi_head_tensor: Tensor):
@@ -260,17 +259,9 @@ def merge_heads_back_to_model_dim(multi_head_tensor: Tensor):
     return x.reshape(*x.shape[:-2], -1)
 
 # Step 26 - apply_linear_projection
-import torch
-from torch import Tensor
-
-
-def apply_linear_projection(x: Tensor, weight: Tensor, bias: Tensor | None = None):
-    '''return x @ weight^T + bias (bias may be None) with shape (..., out_features)'''
-
-    y = torch.einsum('...i,oi->...o', x, weight)
-    if bias is not None:
-        y += bias
-    return y
+def apply_linear_projection(x, weight, bias):
+    # TODO: return x @ weight^T + bias (bias may be None) with shape (..., out_features)
+    pass
 
 # Step 27 - project_to_query_key_value
 from torch import Tensor
