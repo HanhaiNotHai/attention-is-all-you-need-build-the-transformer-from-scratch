@@ -578,9 +578,6 @@ def assemble_decoder_layer(
     )
 
 # Step 47 - stack_decoder_layers
-from torch import Tensor
-
-
 def stack_decoder_layers(
     y: Tensor,
     encoder_output: Tensor,
