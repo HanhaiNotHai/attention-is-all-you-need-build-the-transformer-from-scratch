@@ -488,13 +488,34 @@ def decoder_layer_masked_self_attention_sublayer(
 # Step 44 - decoder_layer_cross_attention_sublayer
 import torch
 
-def decoder_layer_cross_attention_sublayer(y, encoder_output, w_q, w_k, w_v, w_o, gamma, beta, num_heads, src_mask):
-    # TODO: run multi-head cross-attention (Q from y, K/V from encoder_output) and wrap with add-and-norm
-    pass
+
+def decoder_layer_cross_attention_sublayer(
+    y: Tensor,
+    encoder_output: Tensor,
+    w_q: Tensor,
+    w_k: Tensor,
+    w_v: Tensor,
+    w_o: Tensor,
+    gamma: Tensor,
+    beta: Tensor,
+    num_heads: int,
+    src_mask: Tensor | None = None,
+):
+    '''run multi-head cross-attention (Q from y, K/V from encoder_output) and wrap with add-and-norm'''
+
+    if src_mask is not None and src_mask.dim == 2:
+        src_mask = src_mask.unsqueeze(-2).unsqueeze(-2)
+    return apply_residual_add_and_norm(
+        y,
+        assemble_multi_head_attention_forward(
+            y, encoder_output, encoder_output, w_q, w_k, w_v, w_o, num_heads, src_mask
+        ),
+        gamma,
+        beta,
+    )
 
 # Step 45 - decoder_layer_feed_forward_sublayer
 import torch
-from torch import Tensor
 
 
 def decoder_layer_feed_forward_sublayer(
