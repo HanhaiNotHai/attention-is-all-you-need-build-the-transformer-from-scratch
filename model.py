@@ -623,9 +623,6 @@ def apply_log_softmax_over_vocab(logits: Tensor):
     return torch.log_softmax(logits, dim=-1)
 
 # Step 51 - run_transformer_forward
-from torch import Tensor
-
-
 def run_transformer_forward(
     src_ids: Tensor,
     tgt_ids: Tensor,
@@ -633,24 +630,27 @@ def run_transformer_forward(
     num_heads: int,
     pad_id: int,
 ):
-    '''embed src+tgt, add PE, build masks, run encoder/decoder, project to log probs.'''
+    '''
+    model_params keys: src_embedding, tgt_embedding, encoder_layers, decoder_layers, output_projection
+    embed src with src_embedding and tgt with tgt_embedding, add PE, build masks,
+    run encoder/decoder, project to log probs.
+    '''
 
     max_len = max(src_ids.shape[1], tgt_ids.shape[1])
 
-    if 'token_embedding' in model_params:
-        src_embedding = tgt_embedding = model_params['token_embedding']
-    else:
-        src_embedding: Tensor = model_params['src_embedding']
-        tgt_embedding: Tensor = model_params['tgt_embedding']
-        model_params['token_embedding'] = src_embedding
+    src_embedding: Tensor = model_params['src_embedding']
+    tgt_embedding: Tensor = model_params['tgt_embedding']
+    if 'token_embedding' not in model_params:
+        model_params['token_embedding'] = tgt_embedding
+
     x = src_embedding[src_ids]
     y = tgt_embedding[tgt_ids]
     d_model = x.shape[-1]
 
-    x, y = map(lambda x: scale_embeddings_by_sqrt_d_model(x, d_model), (x, y))
+    x, y = (scale_embeddings_by_sqrt_d_model(t, d_model) for t in (x, y))
 
     pe = build_sinusoidal_positional_encoding(max_len, d_model)
-    x, y = map(lambda x: add_positional_encoding_to_embeddings(x, pe), (x, y))
+    x, y = (add_positional_encoding_to_embeddings(t, pe) for t in (x, y))
 
     src_mask = build_padding_mask(src_ids, pad_id)
     tgt_mask = build_padding_mask(tgt_ids, pad_id)
