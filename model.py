@@ -391,9 +391,6 @@ def apply_dropout_with_keep_mask(x: Tensor, keep_mask: Tensor, keep_prob: float)
     return x * keep_mask / keep_prob
 
 # Step 39 - encoder_layer_self_attention_sublayer
-from torch import Tensor
-
-
 def encoder_layer_self_attention_sublayer(
     x: Tensor,
     w_q: Tensor,
