@@ -422,9 +422,6 @@ def encoder_layer_feed_forward_sublayer(
     )
 
 # Step 41 - assemble_encoder_layer
-from torch import Tensor
-
-
 def assemble_encoder_layer(
     x: Tensor, layer_params: dict[str, Tensor], num_heads: int, src_mask: Tensor | None = None
 ):
