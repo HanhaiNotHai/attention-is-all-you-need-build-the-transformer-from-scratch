@@ -617,9 +617,10 @@ def tie_output_projection_to_token_embeddings(token_embedding_weight: Tensor):
     return token_embedding_weight.T
 
 # Step 50 - apply_log_softmax_over_vocab
-def apply_log_softmax_over_vocab(logits):
-    # TODO: Convert decoder logits (B, T, V) into log probabilities over the vocabulary axis.
-    pass
+def apply_log_softmax_over_vocab(logits: Tensor):
+    '''Convert decoder logits (B, T, V) into log probabilities over the vocabulary axis.'''
+
+    return torch.log_softmax(logits, dim=-1)
 
 # Step 51 - run_transformer_forward
 from torch import Tensor
