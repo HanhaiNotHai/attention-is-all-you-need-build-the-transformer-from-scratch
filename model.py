@@ -449,9 +449,6 @@ def assemble_encoder_layer(
     )
 
 # Step 42 - stack_encoder_layers
-from torch import Tensor
-
-
 def stack_encoder_layers(
     x: Tensor,
     encoder_layer_params_list: list[dict[str, Tensor]],
@@ -466,28 +463,10 @@ def stack_encoder_layers(
 
 # Step 43 - decoder_layer_masked_self_attention_sublayer
 import torch
-from torch import Tensor
 
-
-def decoder_layer_masked_self_attention_sublayer(
-    y: Tensor,
-    w_q: Tensor,
-    w_k: Tensor,
-    w_v: Tensor,
-    w_o: Tensor,
-    gamma: Tensor,
-    beta: Tensor,
-    num_heads: int,
-    tgt_mask: Tensor | None = None,
-):
-    '''run masked multi-head self-attention on y and wrap with residual add-and-norm.'''
-
-    return apply_residual_add_and_norm(
-        y,
-        assemble_multi_head_attention_forward(y, y, y, w_q, w_k, w_v, w_o, num_heads, tgt_mask),
-        gamma,
-        beta,
-    )
+def decoder_layer_masked_self_attention_sublayer(y, w_q, w_k, w_v, w_o, gamma, beta, num_heads, tgt_mask):
+    # TODO: run masked multi-head self-attention on y and wrap with residual add-and-norm.
+    pass
 
 # Step 44 - decoder_layer_cross_attention_sublayer
 import torch
