@@ -464,18 +464,9 @@ def stack_encoder_layers(
 # Step 43 - decoder_layer_masked_self_attention_sublayer
 import torch
 
-def decoder_layer_masked_self_attention_sublayer(y, w_q, w_k, w_v, w_o, gamma, beta, num_heads, tgt_mask):
-    # TODO: run masked multi-head self-attention on y and wrap with residual add-and-norm.
-    pass
 
-# Step 44 - decoder_layer_cross_attention_sublayer
-import torch
-from torch import Tensor
-
-
-def decoder_layer_cross_attention_sublayer(
+def decoder_layer_masked_self_attention_sublayer(
     y: Tensor,
-    encoder_output: Tensor,
     w_q: Tensor,
     w_k: Tensor,
     w_v: Tensor,
@@ -483,20 +474,23 @@ def decoder_layer_cross_attention_sublayer(
     gamma: Tensor,
     beta: Tensor,
     num_heads: int,
-    src_mask: Tensor | None = None,
+    tgt_mask: Tensor | None = None,
 ):
-    '''run multi-head cross-attention (Q from y, K/V from encoder_output) and wrap with add-and-norm'''
+    '''run masked multi-head self-attention on y and wrap with residual add-and-norm.'''
 
-    if src_mask is not None and len(src_mask.shape) == 2:
-        src_mask = src_mask[:, None, None, :]
     return apply_residual_add_and_norm(
         y,
-        assemble_multi_head_attention_forward(
-            y, encoder_output, encoder_output, w_q, w_k, w_v, w_o, num_heads, src_mask
-        ),
+        assemble_multi_head_attention_forward(y, y, y, w_q, w_k, w_v, w_o, num_heads, tgt_mask),
         gamma,
         beta,
     )
+
+# Step 44 - decoder_layer_cross_attention_sublayer
+import torch
+
+def decoder_layer_cross_attention_sublayer(y, encoder_output, w_q, w_k, w_v, w_o, gamma, beta, num_heads, src_mask):
+    # TODO: run multi-head cross-attention (Q from y, K/V from encoder_output) and wrap with add-and-norm
+    pass
 
 # Step 45 - decoder_layer_feed_forward_sublayer
 import torch
