@@ -412,9 +412,6 @@ def encoder_layer_self_attention_sublayer(
     )
 
 # Step 40 - encoder_layer_feed_forward_sublayer
-from torch import Tensor
-
-
 def encoder_layer_feed_forward_sublayer(
     x: Tensor, w1: Tensor, b1: Tensor, w2: Tensor, b2: Tensor, gamma: Tensor, beta: Tensor
 ):
