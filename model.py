@@ -606,7 +606,6 @@ def apply_final_output_projection(
 
 # Step 49 - tie_output_projection_to_token_embeddings
 import torch
-from torch import Tensor
 
 
 def tie_output_projection_to_token_embeddings(token_embedding_weight: Tensor):
@@ -615,21 +614,12 @@ def tie_output_projection_to_token_embeddings(token_embedding_weight: Tensor):
     Input shape: (vocab_size, d_model). Output shape: (d_model, vocab_size).
     """
 
-    return token_embedding_weight.transpose(0, 1)
+    return token_embedding_weight.T
 
 # Step 50 - apply_log_softmax_over_vocab
-import torch
-from torch import Tensor
-
-
-def logsoftmax(x: Tensor):
-    return x - torch.log(torch.sum(torch.exp(x), dim=-1, keepdim=True))
-
-
-def apply_log_softmax_over_vocab(logits: Tensor):
-    '''Convert decoder logits (B, T, V) into log probabilities over the vocabulary axis.'''
-
-    return logsoftmax(logits)
+def apply_log_softmax_over_vocab(logits):
+    # TODO: Convert decoder logits (B, T, V) into log probabilities over the vocabulary axis.
+    pass
 
 # Step 51 - run_transformer_forward
 from torch import Tensor
