@@ -593,9 +593,6 @@ def stack_decoder_layers(
     return y
 
 # Step 48 - apply_final_output_projection
-from torch import Tensor
-
-
 def apply_final_output_projection(
     decoder_output: Tensor,
     output_projection_weight: Tensor,
